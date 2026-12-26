@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Doom Duck Labs — Microduck print files and software</title>
+  <meta name="description" content="Explore 3D-printable skis, T. rex arms with their holder and eyebrows with a clip for Microduck. Technical drawings and software from Doom Duck Labs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Doom Duck Labs">
+  <meta property="og:description" content="Unnecessary advancements in bipedal technology. 3D print files and software for Microduck.">
+  <link rel="icon" type="image/svg+xml" href="./assets/duck.svg">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./catalogue.js"></script>
+  <script defer src="./assets/site.js"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6.5 6.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M0 5H24M0 12H24M0 19H24"/></symbol>
+  </svg>
+  <a class="skip" href="#print-files">Skip to print files</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="#top" class="wordmark" aria-label="Doom Duck Labs home">
+        <img src="./assets/wordmark.svg" width="579" height="100" alt="Doom Duck Labs">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#print-files" aria-current="location">Print files</a>
+        <a href="#software">Software</a>
+        <button type="button" data-panel="observations" aria-haspopup="dialog">Field observations</button>
+        <button type="button" data-panel="about" aria-haspopup="dialog">About the lab</button>
+      </nav>
+      <div class="actions">
+        <button type="button" data-panel="search" aria-haspopup="dialog" class="icon-button" aria-label="Search the catalogue">
+          <svg aria-hidden="true"><use href="#magnify"/></svg>
+        </button>
+        <button type="button" class="icon-button menu-button" aria-controls="navigation" aria-label="Menu" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="message">
+        <p class="meta" data-copy="institute">Institute for Applied Duck Engineering</p>
+        <h1 id="headline" data-copy="headline">Unnecessary advancements in bipedal technology.</h1>
+        <p class="intro" data-copy="introduction">3D print files and software for Microduck.</p>
+      </div>
+      <img class="emblem" alt="" src="./assets/duck.svg" width="100" height="100">
+    </section>
+    <section id="print-files" aria-labelledby="parts-title" tabindex="-1">
+      <div class="section-title">
+        <h2 id="parts-title" data-copy="hardwareTitle">Mechanical systems</h2>
+        <span class="meta section-no" aria-hidden="true">01<span> / &nbsp;Hardware</span></span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <noscript>
+        <p>Enable JavaScript for the full catalogue. The component drawings are also available below.</p>
+        <ul>
+          <li><a href="./assets/ski.svg">Skis</a></li>
+          <li><a href="./assets/arm.svg">T. rex arms</a> and <a href="./assets/holder.svg">holder</a></li>
+          <li><a href="./assets/brow.svg">Eyebrows</a> and <a href="./assets/clip.svg">clip</a></li>
+        </ul>
+      </noscript>
+    </section>
+    <section id="software" aria-labelledby="software-title" tabindex="-1">
+      <div class="software-row">
+        <h2 id="software-title" data-copy="softwareTitle">Software</h2>
+        <img alt="" class="wave" src="./assets/wave.svg" width="155" height="42">
+        <p class="software-status" data-copy="softwareEmpty">No public releases yet. Approved tools will open on Hugging Face.</p>
+        <span class="meta section-no" aria-hidden="true">02<span> / &nbsp;Software</span></span>
+      </div>
+      <div id="programmes"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="footer-brand meta" href="#top"><img src="./assets/duck.svg" width="32" height="32" alt="">Doom Duck Labs</a>
+      <p data-copy="footer">Funding source undisclosed.</p>
+      <a class="back" href="#top">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11l9-9 9 9"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-top">
+      <span class="meta" id="panel-ref"></span>
+      <button type="button" class="icon-button" id="dismiss" aria-label="Close dialog" autofocus>
+        <svg aria-hidden="true"><use href="#close"/></svg>
+      </button>
+    </div>
+    <div class="panel-content">
+      <h2 id="panel-title"></h2>
+      <div id="panel-body"></div>
+    </div>
+  </dialog>
+  <template id="experiment">
+    <article class="card">
+      <button type="button" class="open-sheet" aria-haspopup="dialog">
+        <span class="card-head"><span class="meta reference"></span><span class="part-label"></span></span>
+        <img class="drawing" width="420" height="234" alt="">
+      </button>
+      <div class="card-copy">
+        <h3></h3>
+        <p></p>
+      </div>
+      <div class="card-tail"></div>
+    </article>
+  </template>
+</body>
+</html>
+
