@@ -6,21 +6,17 @@ This catalogue uses relative paths and runs directly in a modern browser. No ins
 
 ## Review it locally
 
-Unzip the package and open **index.html** in a browser. Keep **assets** and **catalogue.js** beside it. Select a record to inspect the drawings. Search for “holder” or “clip” to open the corresponding part inside its parent experiment.
+Unzip the package and open **index.html** in a browser. Keep **assets** and **catalogue.js** beside it. Select the drawing on a released card to inspect its technical sheet. Search for “skis” to open DDL-001.
 
-| Record | Current draft title | Parts in one listing |
-| --- | --- | --- |
-| DDL-001 | Alpine Warfare | Two skis |
-| DDL-002 | Jurassic Regression | Two T. rex arms and the holder |
-| DDL-003 | Hostile Intent | Two eyebrows and the clip |
+Each unreleased experiment shows a black card and a censored duck. The site omits these records from search, technical sheets, About and Field Observations. The source files and Git history remain public. Keep confidential material out of this repository.
 
 ## Edit the copy and links
 
 Open **catalogue.js** in a plain-text editor or use the pencil button in GitHub. All three experiment titles, labels, one-liners, descriptions, divisions and destinations are there. Keep quotation marks, commas and brackets in place. Use curly quotation marks inside a sentence if necessary. Keep each experiment ID stable.
 
-1. Publish one model page per row above on Printables. Put the paired parts together in the same listing.
+1. Publish one model page per experiment on Printables. Put the paired parts together in the same listing.
 2. In the corresponding experiment, change the empty value after **printables** to its full public HTTPS model page address, between the quotation marks.
-3. Save, refresh the page, then check the link. A blank or unrecognised address leaves the local experiment view available. A valid address activates **View on Printables**. The drawing still opens the technical data sheet.
+3. Save, refresh the page, then check the link. A blank or unrecognised address keeps the card black. An HTTPS Printables model URL reveals the drawing, technical sheet, search result and **View on Printables** link. Check that the model is public before adding the URL. The site checks its format only.
 4. For a software release, find **software** in the same file. Copy the example row inside the brackets, remove the two leading slashes on the new row, then fill in its name, description and full Hugging Face model, dataset or Space page URL. More rows can be added later.
 5. The field observations panel starts empty. Add approved observations manually using the example row in **observations**. Each must reference an existing experiment ID.
 

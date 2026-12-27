@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Doom Duck Labs — Microduck print files and software</title>
-  <meta name="description" content="Explore 3D-printable skis, T. rex arms with their holder and eyebrows with a clip for Microduck. Technical drawings and software from Doom Duck Labs.">
+  <meta name="description" content="Explore 3D-printable accessories for Microduck. See technical drawings and find the latest files on Printables from Doom Duck Labs.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Doom Duck Labs">
   <meta property="og:description" content="Unnecessary advancements in bipedal technology. 3D print files and software for Microduck.">
   <link rel="icon" type="image/svg+xml" href="./assets/duck.svg">
-  <link rel="stylesheet" href="./assets/site.css">
-  <script defer src="./catalogue.js"></script>
-  <script defer src="./assets/site.js"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=blackout">
+  <script defer src="./catalogue.js?v=blackout"></script>
+  <script defer src="./assets/site.js?v=blackout"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -60,12 +60,7 @@
       </div>
       <div class="cards" id="cards"></div>
       <noscript>
-        <p>Enable JavaScript for the full catalogue. The component drawings are also available below.</p>
-        <ul>
-          <li><a href="./assets/ski.svg">Skis</a></li>
-          <li><a href="./assets/arm.svg">T. rex arms</a> and <a href="./assets/holder.svg">holder</a></li>
-          <li><a href="./assets/brow.svg">Eyebrows</a> and <a href="./assets/clip.svg">clip</a></li>
-        </ul>
+        <p>Enable JavaScript to view the catalogue and its technical drawings.</p>
       </noscript>
     </section>
     <section id="software" aria-labelledby="software-title" tabindex="-1">
@@ -109,6 +104,40 @@
         <p></p>
       </div>
       <div class="card-tail"></div>
+    </article>
+  </template>
+  <template id="classified-experiment">
+    <article class="card classified">
+      <div class="open-sheet">
+        <div class="card-head">
+          <span class="meta reference"></span>
+          <svg class="barcode" viewBox="0 0 82 17" aria-hidden="true">
+            <path d="M0 8.5H82" stroke-width="17"/>
+          </svg>
+        </div>
+        <svg class="blackout" viewBox="0 0 420 234" aria-hidden="true">
+          <path stroke="#9a9a96" stroke-width="1.15" d="M38 35V18H55 M365 18H382V35 M38 188V205H55 M365 205H382V188"/>
+          <path stroke="#464645" stroke-width="1" stroke-dasharray="3 4" d="M38 112H382 M210 18V205"/>
+          <path stroke="#aaa" stroke-width="1" d="M38 104V120 M382 104V120 M202 18H218 M202 205H218"/>
+          <image href="./assets/duck.svg" x="134" y="35" width="152" height="152"/>
+          <g class="censor">
+            <rect x="125" y="84" width="170" height="28" fill="var(--ink)"/>
+            <rect x="131" y="89" width="158" height="18" fill="var(--red)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="card-copy">
+        <h3 aria-hidden="true"></h3>
+        <p></p>
+      </div>
+      <div class="card-tail">
+        <div class="row-link">
+          <span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 10V7.2a5.5 5.5 0 0 1 11 0V10 M4.5 10h15V22h-15Z M12 14v4"/>
+          </svg>
+        </div>
+      </div>
     </article>
   </template>
 </body>

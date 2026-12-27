@@ -3,7 +3,7 @@
  *
  * Edit the text inside quotation marks. To release an experiment, paste its
  * full Printables model page URL between the empty quotes after printables.
- * Blank links keep the drawings visible while the files are unpublished.
+ * A blank or unrecognised link keeps the card blacked out on the website.
  *
  * One experiment = one listing, including all its parts. Keep the IDs stable.
  * This is public data. Never put passwords, tokens or private links here.
@@ -15,7 +15,7 @@ window.DDL = {
   hardwareTitle: "Mechanical systems",
   softwareTitle: "Software",
   softwareEmpty: "No public releases yet. Approved tools will open on Hugging Face.",
-  releasePending: "Printables listing pending.",
+  releasePending: "Release pending",
   footer: "Funding source undisclosed.",
 
   experiments: [
@@ -30,10 +30,11 @@ window.DDL = {
       drawings: [
         { label: "Ski", file: "ski.svg", length: "158.5 mm" }
       ],
-      printables: ""
+      printables: "https://www.printables.com/model/1980211-clip-on-skis-for-microduck-ddl-001"
     },
     {
       id: "DDL-002",
+      pending: { title: "Xxxxxxxx Xxxxxxxx", line: "The duck declined to comment." },
       name: "Jurassic Regression",
       label: "T. rex arms + holder",
       line: "Reach limited by design.",
@@ -48,6 +49,8 @@ window.DDL = {
     },
     {
       id: "DDL-003",
+      pending: { title: "Xxxxxxx Xxxxxx", line: "Even the deadline is classified." },
+      about: "The committee responsible for deciding whether a duck needs eyebrows has yet to reach a unanimous decision.",
       name: "Hostile Intent",
       label: "Eyebrows + clip",
       line: "Disapproval is now permanent.",
@@ -69,11 +72,10 @@ window.DDL = {
 
   about: [
     "Doom Duck Labs develops printable modifications and software for Microduck.",
-    "Each experiment has one record. When released, the record leads to the current files on Printables. Software is published on Hugging Face.",
-    "The committee responsible for deciding whether a duck needs eyebrows has yet to reach a unanimous decision."
+    "Each experiment has one record. When released, the record leads to the current files on Printables. Software is published on Hugging Face."
   ],
 
-  observationsEmpty: "No field observations have been filed. Once a model is published, share your print as a make on its Printables page.",
+  observationsEmpty: "No field observations have been filed. Share your print as a Make on Printables.",
   // Optional. Only add observations you have permission to publish.
   observations: [
     // { experiment: "DDL-001", researcher: "", location: "", material: "", note: "" },
