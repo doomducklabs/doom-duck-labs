@@ -26,7 +26,7 @@
     return obj;
   }
 
-  // Only link directly to the intended platform. Leave unpublished records local.
+  // Only a recognised model page can reveal a record.
   function destination(raw, service) {
     if (!raw || typeof raw !== 'string') return null;
     try {
@@ -34,13 +34,14 @@
       const host = url.hostname.replace(/^www\./, '');
       if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
       if (service === 'printables') {
-        return host === 'printables.com' && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?model\/\d+(?:[-/]|$)/i.test(url.pathname) ? url.href : null;
+        return host === 'printables.com' && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?model\/[1-9]\d*(?:-[^/]+)?(?:\/|$)/i.test(url.pathname) ? url.href : null;
       }
       return host === 'huggingface.co' && url.pathname.split('/').filter(Boolean).length >= 2 ? url.href : null;
     } catch { return null; }
   }
 
   const releases = data.software.filter(s => s.name && destination(s.huggingFace, 'software'));
+  const published = data.experiments.filter(item => destination(item.printables, 'printables'));
 
   function sourceLink(text, href, label) {
     const a = element('a', 'row-link', text);
@@ -62,9 +63,21 @@
     img.alt = part.label + ' in top and profile views, length ' + part.length;
   }
 
+  function makeClassifiedCard(item) {
+    const card = $('#classified-experiment').content.firstElementChild.cloneNode(true);
+    card.id = item.id.toLowerCase();
+    card.setAttribute('aria-label', item.id + ', unreleased experiment');
+    $('.reference', card).textContent = item.id.replace('-', '–');
+    $('h3', card).textContent = item.pending?.title || 'Xxxxxxxx Xxxxxxxx';
+    $('.card-copy p', card).textContent = item.pending?.line || 'The duck declined to comment.';
+    $('.card-tail span', card).textContent = data.releasePending;
+    return card;
+  }
+
   function makeCard(item) {
-    const card = $('#experiment').content.firstElementChild.cloneNode(true);
     const link = destination(item.printables, 'printables');
+    if (!link) return makeClassifiedCard(item);
+    const card = $('#experiment').content.firstElementChild.cloneNode(true);
     card.id = item.id.toLowerCase();
     $('.reference', card).textContent = item.id.replace('-', '–');
     $('.part-label', card).textContent = item.label;
@@ -72,20 +85,9 @@
     const art = $('.open-sheet', card);
     $('h3', card).textContent = item.name;
     $('.card-copy p', card).textContent = item.line;
-    const tail = $('.card-tail', card);
-    if (link) {
-      recordButton(art, item);
-      art.setAttribute('aria-label', [item.id, item.label, 'View component drawings'].join(' · '));
-      tail.append(sourceLink('View on Printables', link, item.name));
-    } else {
-      const plate = element('div', 'open-sheet');
-      plate.append(...art.childNodes);
-      art.replaceWith(plate);
-      const btn = element('button', 'row-link', 'View experiment');
-      recordButton(btn, item);
-      btn.append(icon('plus'));
-      tail.append(btn);
-    }
+    recordButton(art, item);
+    art.setAttribute('aria-label', [item.id, item.label, 'View component drawings'].join(' · '));
+    $('.card-tail', card).append(sourceLink('View on Printables', link, item.name));
     return card;
   }
 
@@ -113,6 +115,8 @@
     (focus || $('#dismiss')).focus({preventScroll:true});
   }
   function openRecord(item, selected = 0) {
+    const link = destination(item.printables, 'printables');
+    if (!link) return;
     prepare(item.id + '   /   Technical data sheet', item.name);
     const controls = element('div', 'record-views');
     const drawing = element('img', 'record-image');
@@ -141,14 +145,9 @@
     selectPart(selected);
     body.append(controls, drawing, status, element('p','record-text',item.abstract));
     body.append(details([['Components',item.includes],['Division',item.division]]));
-    const link = destination(item.printables, 'printables');
-    if (link) {
-      const a = sourceLink('View on Printables', link, item.name);
-      a.classList.add('detail-link');
-      body.append(a);
-    } else {
-      body.append(element('p','empty-notice',data.releasePending));
-    }
+    const a = sourceLink('View on Printables', link, item.name);
+    a.classList.add('detail-link');
+    body.append(a);
     show();
   }
 
@@ -156,6 +155,9 @@
     prepare('Doom Duck Labs', 'About the lab');
     const text = element('div', 'prose');
     data.about.forEach(p => text.append(element('p','',p)));
+    for (const item of published) {
+      if (item.about) text.append(element('p', '', item.about));
+    }
     body.append(text);
     show();
   }
@@ -164,7 +166,7 @@
     const list = element('div', 'field-list');
     const counter = new Map();
     for (const record of data.observations) {
-      const item = data.experiments.find(r => r.id === record.experiment);
+      const item = published.find(r => r.id === record.experiment);
       if (!item || !record.note) continue;
       const next = (counter.get(item.id) || 0) + 1;
       counter.set(item.id,next);
@@ -202,9 +204,9 @@
       results.replaceChildren();
       const query = normal(input.value);
       function matches(fields) { return !query || fields.some(v => normal(v).includes(query)); }
-      const exactPart = query && data.experiments.some(item =>
+      const exactPart = query && published.some(item =>
         item.drawings.some(d => normal(d.label) === query));
-      for (const item of data.experiments) {
+      for (const item of published) {
         const part = query ? item.drawings.findIndex(d => normal(d.label) === query) : 0;
         if (exactPart && part < 0) continue;
         if (!matches([item.name,item.label,item.id,item.includes,item.division,item.line,item.abstract,
